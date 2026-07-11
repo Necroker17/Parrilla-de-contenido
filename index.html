@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parrilla Hitch · Ciclo 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a0a09; --panel:#151513; --panel-2:#1c1c1a; --line:#2a2927;
+    --red:#e0312e; --red-deep:#8f1d1b; --red-soft:#f0908d;
+    --bone:#f2f0e9; --smoke:#8f8d85;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important;animation:none!important}}
+  body{background:var(--ink);color:var(--bone);font-family:'Archivo',system-ui,sans-serif;min-height:100vh}
+  .wrap{max-width:1080px;margin:0 auto;padding:40px 20px 64px}
+  .brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .brand .bar{width:8px;height:44px;background:var(--red);align-self:center}
+  h1{font-family:'Saira Stencil One',sans-serif;font-weight:400;font-size:clamp(30px,5vw,52px);letter-spacing:2px;line-height:1;text-transform:uppercase}
+  h1 .rojo{color:var(--red)}
+  .sub{color:var(--smoke);font-size:14px;margin-top:8px;letter-spacing:.4px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:32px 0 24px}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .kpi small{display:block;color:var(--smoke);font-size:12px;letter-spacing:.6px;text-transform:uppercase;margin-bottom:6px}
+  .kpi b{font-family:'Saira Stencil One',sans-serif;font-weight:400;font-size:34px;color:var(--red);line-height:1}
+  .dist{margin-bottom:28px}
+  .dist p{color:var(--smoke);font-size:12px;letter-spacing:.6px;text-transform:uppercase;margin-bottom:8px}
+  .distbar{display:flex;height:16px;border-radius:8px;overflow:hidden;gap:2px}
+  .leyenda{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;font-size:13px;color:#c9c8c1}
+  .leyenda span{display:flex;align-items:center;gap:6px}
+  .dot{width:10px;height:10px;border-radius:2px;display:inline-block}
+  .filtros{position:sticky;top:0;background:var(--ink);padding:14px 0;z-index:5;border-bottom:1px solid var(--line);margin-bottom:20px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips + .chips{margin-top:8px}
+  .chip{background:var(--panel);border:1px solid var(--line);color:#c9c8c1;border-radius:20px;padding:7px 16px;font-size:13px;font-family:inherit;cursor:pointer;transition:border-color .15s,color .15s}
+  .chip:hover{border-color:var(--red-deep)}
+  .chip:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  .chip.on{background:var(--red);border-color:var(--red);color:#1a0505;font-weight:600}
+  .cuenta{color:var(--smoke);font-size:13px;margin:0 0 14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;padding:14px 16px;transition:transform .15s,border-color .15s}
+  .card:hover{transform:translateY(-2px);border-color:#3a3936;border-left-color:inherit}
+  .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+  .fecha{font-size:12px;color:var(--smoke);letter-spacing:.3px}
+  .pill{font-size:11px;border-radius:12px;padding:3px 10px;border:1px solid var(--line);color:var(--smoke);white-space:nowrap}
+  .pill.prod{border-color:var(--red-deep);color:var(--red-soft)}
+  .card h3{font-size:15px;font-weight:600;line-height:1.4;margin-bottom:8px}
+  .info{font-size:12.5px;color:var(--smoke);line-height:1.6}
+  .info .serie{font-weight:600}
+  .vacio{color:var(--smoke);font-size:14px;padding:24px 0;text-align:center;display:none}
+  footer{margin-top:40px;border-top:1px solid var(--line);padding-top:20px;color:var(--smoke);font-size:12.5px;line-height:1.8}
+  footer b{color:#c9c8c1;font-weight:600}
+  @media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <div class="bar"></div>
+      <div>
+        <h1>Parrilla <span class="rojo">Hitch</span> · Ciclo 1</h1>
+        <p class="sub">13 jul – 9 ago 2026 · Objetivos: reconocimiento y posicionamiento · Sede Wolf Llanogrande</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="kpis" aria-label="Resumen del ciclo">
+    <div class="kpi"><small>Piezas</small><b>20</b></div>
+    <div class="kpi"><small>Semanas</small><b>4</b></div>
+    <div class="kpi"><small>Series</small><b>4</b></div>
+    <div class="kpi"><small>Posts / semana</small><b>5</b></div>
+  </section>
+
+  <section class="dist">
+    <p>Distribución por serie</p>
+    <div class="distbar" role="img" aria-label="Distribución: Reflexión 6, Entreno 5, Universo 5, Fabricación 4">
+      <div style="flex:6;background:#e0312e"></div>
+      <div style="flex:5;background:#f0908d"></div>
+      <div style="flex:5;background:#8f1d1b"></div>
+      <div style="flex:4;background:#5f5e5a"></div>
+    </div>
+    <div class="leyenda">
+      <span><i class="dot" style="background:#e0312e"></i>Reflexión Hitch · 6</span>
+      <span><i class="dot" style="background:#f0908d"></i>Entreno en La Sede · 5</span>
+      <span><i class="dot" style="background:#8f1d1b"></i>El Universo Hitch · 5</span>
+      <span><i class="dot" style="background:#5f5e5a"></i>Hecho por Hitch · 4</span>
+    </div>
+  </section>
+
+  <div class="filtros">
+    <div class="chips" id="fSec" role="group" aria-label="Filtrar por serie"></div>
+    <div class="chips" id="fWk" role="group" aria-label="Filtrar por semana"></div>
+  </div>
+
+  <p class="cuenta" id="cnt">20 piezas visibles</p>
+  <section class="grid" id="grid" aria-live="polite"></section>
+  <p class="vacio" id="vacio">No hay piezas con esta combinación de filtros.</p>
+
+  <footer>
+    <b>Reglas del ciclo:</b> un hook por pieza en los primeros 1.5 segundos · cero ángulos de ganar/perder/abandonar · mínimo 3 tomas de prenda por entreno · registrar Post URL al publicar.<br>
+    <b>Capa de stories (diaria):</b> taller en crudo, sede en tiempo real, comunidad y UGC los fines de semana.<br>
+    <b>Cierre de ciclo:</b> alcance y compartidos (Reflexión, Entreno) = reconocimiento · guardados, visitas a perfil y DMs (Fabricación, Universo) = posicionamiento.
+  </footer>
+</div>
+
+<script>
+const D=[
+{n:1,d:"Lun 13 jul",w:1,s:"ref",t:"El que eres cuando nadie te está mirando",f:"Reel motion 1:1",p:"motion-mindset → CapCut",o:"Hitch",st:"En producción"},
+{n:2,d:"Mar 14 jul",w:1,s:"fab",t:"Hecho por Hitch ① — la tela y el corte",f:"Reel mini-docu 9:16",p:"Grabación taller",o:"Hitch",st:"Idea"},
+{n:3,d:"Mié 15 jul",w:1,s:"ent",t:"Un entreno normal en la casa de Hitch",f:"Reel 9:16 + stories",p:"Sede Wolf Llanogrande",o:"Hitch",st:"Idea"},
+{n:4,d:"Jue 16 jul",w:1,s:"uni",t:"Teaser saga: luna de sangre + manifiesto",f:"Reel 9:16",p:"Saga Wolf esc. 01",o:"Hitch",st:"Idea"},
+{n:5,d:"Vie 17 jul",w:1,s:"ref",t:"Pieza estática nueva de la serie B/N",f:"Post 1:1",p:"Serie B/N",o:"Hitch",st:"Idea"},
+{n:6,d:"Lun 20 jul",w:2,s:"ref",t:"No negocias contigo",f:"Reel motion",p:"motion-mindset",o:"Hitch",st:"Idea"},
+{n:7,d:"Mar 21 jul",w:2,s:"fab",t:"Hecho por Hitch ② — las costuras",f:"Reel mini-docu + carrusel",p:"Grabación taller (macro)",o:"Hitch",st:"Idea"},
+{n:8,d:"Mié 22 jul",w:2,s:"ent",t:"Circuito tipo Hyrox — prendas en exigencia real",f:"Reel 9:16 + stories",p:"Sede Wolf Llanogrande",o:"Hitch",st:"Idea"},
+{n:9,d:"Jue 23 jul",w:2,s:"uni",t:"Hero shot producto en estética saga + escasez",f:"Post / reel",p:"nano_banana_2",o:"Hitch",st:"Idea"},
+{n:10,d:"Vie 24 jul",w:2,s:"ent",t:"Clip crudo del entreno + «¿Te medirías?»",f:"Raw vertical + story",p:"Material del mié 22",o:"Hitch",st:"Idea"},
+{n:11,d:"Lun 27 jul",w:3,s:"ref",t:"Al otro lado de la constancia",f:"Reel motion",p:"motion-mindset",o:"Hitch",st:"Idea"},
+{n:12,d:"Mar 28 jul",w:3,s:"fab",t:"Hecho por Hitch ③ — el pegado del logo",f:"Reel mini-docu",p:"Grabación taller",o:"Hitch",st:"Idea"},
+{n:13,d:"Mié 29 jul",w:3,s:"ent",t:"Rostros de la comunidad en la sede",f:"Reel entrevista + entreno",p:"Sede Wolf Llanogrande",o:"Hitch",st:"Idea"},
+{n:14,d:"Jue 30 jul",w:3,s:"uni",t:"Countdown drop: el pack avanza",f:"Reel 9:16",p:"Saga Wolf esc. 03–05",o:"Hitch",st:"Idea"},
+{n:15,d:"Vie 31 jul",w:3,s:"ref",t:"Carrusel reflexivo guardable: 5 ideas",f:"Carrusel",p:"motion-mindset (capas)",o:"Hitch",st:"Idea"},
+{n:16,d:"Lun 3 ago",w:4,s:"ref",t:"Cierre de ciclo: lo construido en 4 semanas",f:"Reel motion",p:"motion-mindset",o:"Hitch",st:"Idea"},
+{n:17,d:"Mar 4 ago",w:4,s:"fab",t:"Hecho por Hitch ④ — calidad y empaque",f:"Reel mini-docu",p:"Grabación taller",o:"Hitch",st:"Idea"},
+{n:18,d:"Mié 5 ago",w:4,s:"ent",t:"El entreno más exigente del mes — puertas abiertas",f:"Reel 9:16 + stories",p:"Sede Wolf Llanogrande",o:"Hitch",st:"Idea"},
+{n:19,d:"Jue 6 ago",w:4,s:"uni",t:"Revelación: la chaqueta se materializa — anuncio drop",f:"Reel 9:16",p:"Saga Wolf esc. 11–13",o:"Hitch",st:"Idea"},
+{n:20,d:"Vie 7 ago",w:4,s:"uni",t:"Manifiesto + invitación a la comunidad",f:"Reel corto",p:"Saga Wolf esc. 14",o:"Hitch",st:"Idea"}
+];
+const SEC={ref:{l:"Reflexión Hitch",c:"#e0312e"},ent:{l:"Entreno en La Sede",c:"#f0908d"},uni:{l:"El Universo Hitch",c:"#8f1d1b"},fab:{l:"Hecho por Hitch",c:"#5f5e5a"}};
+const WK={1:"S1 · La casa",2:"S2 · Las manos",3:"S3 · El sello",4:"S4 · La comunidad"};
+let fs="all", fw="all";
+
+function chipsHTML(el, items, active, attr){
+  el.innerHTML = items.map(([k,l]) =>
+    `<button class="chip${active===k?" on":""}" data-${attr}="${k}">${l}</button>`).join("");
+}
+function render(){
+  chipsHTML(document.getElementById("fSec"),
+    [["all","Todas las series"],...Object.entries(SEC).map(([k,v])=>[k,v.l])], fs, "s");
+  chipsHTML(document.getElementById("fWk"),
+    [["all","Ciclo completo"],...Object.entries(WK)], fw, "w");
+
+  const v = D.filter(x => (fs==="all"||x.s===fs) && (fw==="all"||String(x.w)===fw));
+  document.getElementById("cnt").textContent = v.length + (v.length===1?" pieza visible":" piezas visibles");
+  document.getElementById("vacio").style.display = v.length ? "none" : "block";
+
+  document.getElementById("grid").innerHTML = v.map(x=>{
+    const s = SEC[x.s];
+    const pill = x.st==="En producción" ? '<span class="pill prod">En producción</span>' : '<span class="pill">Idea</span>';
+    return `<article class="card" style="border-left-color:${s.c}">
+      <div class="meta"><span class="fecha">#${String(x.n).padStart(2,"0")} · ${x.d} · ${WK[x.w]}</span>${pill}</div>
+      <h3>${x.t}</h3>
+      <p class="info"><span class="serie" style="color:${s.c}">${s.l}</span> · ${x.f} · ${x.p}<br>Equipo: ${x.o}</p>
+    </article>`;
+  }).join("");
+}
+document.getElementById("fSec").addEventListener("click", e=>{
+  const b = e.target.closest("[data-s]"); if(b){ fs = b.dataset.s; render(); }
+});
+document.getElementById("fWk").addEventListener("click", e=>{
+  const b = e.target.closest("[data-w]"); if(b){ fw = b.dataset.w; render(); }
+});
+render();
+</script>
+</body>
+</html>
